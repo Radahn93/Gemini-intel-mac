@@ -1,0 +1,539 @@
+/* Gemini · 偏好设置（纯扁平化现代 macOS / Antigravity 统一视觉） */
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --field: #f1f3f7;
+  --hairline: rgba(15, 23, 42, 0.09);
+  --divider: rgba(15, 23, 42, 0.09);
+  --text: #181a1f;
+  --text-2: #4b5162;
+  --muted: #7b8294;
+  --hover: rgba(15, 23, 42, 0.06);
+  --accent: #0b57d0;
+  --on-accent: #ffffff;
+  --ok: #137333;
+  --warn: #a15c00;
+  --code-bg: rgba(15, 23, 42, 0.06);
+
+  --seg-bg: #ebedf2;
+  --seg-active: #ffffff;
+  --slider-track: rgba(15, 23, 42, 0.14);
+  --slider-thumb: #ffffff;
+  --slider-thumb-border: rgba(15, 23, 42, 0.22);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #18191d;
+    --card: #202228;
+    --field: #282b33;
+    --hairline: rgba(255, 255, 255, 0.09);
+    --divider: rgba(255, 255, 255, 0.09);
+    --text: #eceef2;
+    --text-2: #b9c0ce;
+    --muted: #848c9e;
+    --hover: rgba(255, 255, 255, 0.08);
+    --accent: #8ab4f8;
+    --on-accent: #062e6f;
+    --ok: #6ee7b7;
+    --warn: #fcd34d;
+    --code-bg: rgba(255, 255, 255, 0.08);
+
+    --seg-bg: #2a2d35;
+    --seg-active: #434752;
+    --slider-track: rgba(255, 255, 255, 0.16);
+    --slider-thumb: #eceef2;
+    --slider-thumb-border: rgba(255, 255, 255, 0.22);
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+button, select, input {
+  font-family: inherit;
+}
+
+button:focus {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
+/* ------------------------------ 顶栏 ------------------------------ */
+.titlebar {
+  flex-shrink: 0;
+  height: 52px;
+  line-height: 52px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--divider);
+  -webkit-app-region: drag;
+}
+
+/* ------------------------------ 内容区 ------------------------------ */
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.content::-webkit-scrollbar {
+  width: 7px;
+}
+
+.content::-webkit-scrollbar-thumb {
+  background: var(--hover);
+  border-radius: 7px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  contain: layout style;
+}
+
+.card h2 {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.05px;
+}
+
+.hint {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.hint code {
+  background: var(--code-bg);
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: var(--text-2);
+}
+
+.text-ok { color: var(--ok) !important; }
+.text-warn { color: var(--warn) !important; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field > span {
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select {
+  width: 100%;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--hairline);
+  background: var(--field);
+  color: var(--text);
+  padding: 0 11px;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.14s ease;
+}
+
+input:disabled {
+  opacity: 0.5;
+}
+
+input:focus, select:focus {
+  border-color: var(--accent);
+}
+
+.inline-input {
+  display: flex;
+  gap: 6px;
+}
+
+/* 三段式扁平主题切换（与账号弹层完全一致） */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--seg-bg);
+}
+
+.segmented button {
+  height: 30px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+}
+
+.segmented button:hover {
+  color: var(--text);
+}
+
+.segmented button:active {
+  transform: scale(0.97);
+}
+
+.segmented button.active {
+  background: var(--seg-active);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* 扁平 macOS 风格平滑滑块 */
+.slider-block {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 2px 0;
+}
+
+.slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.slider-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.val-pill {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+.mini-pill {
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--field);
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.mini-pill:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.mini-pill.active {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 36%, transparent);
+  color: var(--accent);
+}
+
+.mac-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--pct, 50%),
+    var(--slider-track) var(--pct, 50%),
+    var(--slider-track) 100%
+  );
+}
+
+.mac-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--slider-thumb);
+  border: 1px solid var(--slider-thumb-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  transition: transform 0.14s ease;
+}
+
+.mac-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.08);
+}
+
+.mac-slider:active::-webkit-slider-thumb {
+  transform: scale(1.14);
+}
+
+.mac-slider.is-auto {
+  background: var(--slider-track);
+}
+
+.mac-slider.is-auto::-webkit-slider-thumb {
+  opacity: 0.52;
+}
+
+.slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  padding: 0 1px;
+}
+
+.slider-ticks-prop {
+  position: relative;
+  display: block;
+  height: 15px;
+  padding: 0;
+}
+
+.slider-ticks-prop span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.slider-ticks-prop .tick-start {
+  transform: none;
+}
+
+.slider-ticks-prop .tick-end {
+  transform: translateX(-100%);
+}
+
+/* 快捷键按键录制控件 */
+.shortcut-recorder {
+  width: 100%;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--hairline);
+  background: var(--field);
+  color: var(--text);
+  padding: 0 11px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.shortcut-recorder:hover {
+  background: var(--hover);
+}
+
+.shortcut-recorder.recording {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--field));
+  color: var(--accent);
+}
+
+.shortcut-recorder.conflict {
+  border-color: var(--warn);
+}
+
+.shortcut-recorder .rec-keys {
+  letter-spacing: 0.06em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shortcut-recorder .rec-tag {
+  font-size: 11px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.shortcut-recorder.recording .rec-tag {
+  color: var(--accent);
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  color: var(--text-2);
+  cursor: pointer;
+  line-height: 1.45;
+}
+
+.check-row input {
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.perm-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.perm-line span {
+  flex: 1;
+  color: var(--text-2);
+}
+
+.btn-small {
+  border: 1px solid var(--hairline);
+  background: var(--field);
+  color: var(--text-2);
+  border-radius: 999px;
+  padding: 0 14px;
+  height: 34px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.btn-small:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* 扁平化底部停靠操作栏（不遮挡上方设置卡片） */
+.footer {
+  flex-shrink: 0;
+  height: 58px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg);
+  border-top: 1px solid var(--divider);
+}
+
+.save-status {
+  font-size: 13px;
+  color: var(--ok);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.footer-btns {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-primary, .btn-ghost {
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.14s ease;
+}
+
+.btn-primary:active, .btn-ghost:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-2);
+}
+
+.btn-ghost:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

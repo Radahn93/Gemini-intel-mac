@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>Gemini 偏好设置</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <div class="titlebar">Gemini 偏好设置</div>
+
+  <main class="content">
+    <section class="card">
+      <h2>外观与性能</h2>
+      <div class="segmented" id="theme-group" role="radiogroup" aria-label="界面主题">
+        <button type="button" role="radio" data-theme="system">跟随系统</button>
+        <button type="button" role="radio" data-theme="light">浅色</button>
+        <button type="button" role="radio" data-theme="dark">深色</button>
+      </div>
+      <div class="slider-block">
+        <div class="slider-head">
+          <span>侧边栏字号</span>
+          <div class="slider-meta">
+            <span id="sidebarFontValue" class="val-pill">跟随正文</span>
+            <button id="btn-sidebar-auto" type="button" class="mini-pill" title="切换回自动跟随对话区正文字号">自动</button>
+            <button id="btn-sidebar-off" type="button" class="mini-pill" title="保持 Gemini 网页原样字号">原样</button>
+          </div>
+        </div>
+        <input id="sidebarFontSize" class="mac-slider" type="range" min="10" max="24" step="0.5" value="14" aria-label="侧边栏字号" />
+        <div class="slider-ticks slider-ticks-prop">
+          <span class="tick-start" style="left: 0%">10px</span>
+          <span style="left: 28.57%">14px</span>
+          <span style="left: 57.14%">18px</span>
+          <span class="tick-end" style="left: 100%">24px</span>
+        </div>
+      </div>
+
+      <div class="slider-block">
+        <div class="slider-head">
+          <span>对话区内容缩放（侧边栏不变）</span>
+          <div class="slider-meta">
+            <span id="pageZoomValue" class="val-pill">100%</span>
+            <button id="btn-zoom-reset" type="button" class="mini-pill" title="重置对话区缩放为 100%">重置</button>
+          </div>
+        </div>
+        <input id="pageZoom" class="mac-slider" type="range" min="50" max="200" step="5" value="100" aria-label="对话区内容缩放" />
+        <div class="slider-ticks slider-ticks-prop">
+          <span class="tick-start" style="left: 0%">50%</span>
+          <span style="left: 33.33%">100%</span>
+          <span style="left: 66.67%">150%</span>
+          <span class="tick-end" style="left: 100%">200%</span>
+        </div>
+      </div>
+
+      <label class="check-row">
+        <input id="antigravityFont" type="checkbox" checked />
+        <span>使用 macOS 系统字体与渲染（SF Pro / 苹方）</span>
+      </label>
+      <label class="check-row">
+        <input id="nativeAccountPopover" type="checkbox" checked />
+        <span>用原生菜单替代网页菜单（打开更快）</span>
+      </label>
+      <label class="check-row">
+        <input id="hideDownloadAppPromo" type="checkbox" checked />
+        <span>隐藏页面内的「下载应用」按钮</span>
+      </label>
+      <label class="check-row">
+        <input id="sidebarSelectedBold" type="checkbox" />
+        <span>侧边栏中选中的对话加粗显示</span>
+      </label>
+      <label class="check-row">
+        <input id="keepAliveInBackground" type="checkbox" />
+        <span>后台不休眠（关闭网页后台节流，久置唤起更快；建议插电使用）</span>
+      </label>
+      <p class="hint">以上设置均即时生效并自动保存；对话区缩放也可用 ⌘+ / ⌘− / ⌘0 随时微调。</p>
+    </section>
+
+    <section class="card">
+      <h2>Google 登录</h2>
+      <p class="hint">
+        标准模式使用原生 Electron 身份、不做伪装；兼容模式在独立窗口里以 Firefox 身份登录。若提示「此浏览器或应用可能不安全」，先清除一次登录数据重试，仍不行再切换到兼容模式。
+      </p>
+      <div class="grid-2">
+        <label class="field">
+          <span>登录模式</span>
+          <select id="loginMode">
+            <option value="native">标准模式（推荐）</option>
+            <option value="firefox">兼容模式（Firefox 登录窗口）</option>
+          </select>
+        </label>
+        <div class="field">
+          <span>登录数据</span>
+          <button id="btn-clear-session" type="button" class="btn-small">清除 Google 登录数据…</button>
+        </div>
+      </div>
+      <p id="engine-info" class="hint"></p>
+    </section>
+
+    <section class="card">
+      <h2>Desktop Computer Use（Gemini API）</h2>
+      <p class="hint">
+        主窗口使用 Google 账号登录官方 Gemini 网页版（无需 API Key）。<br />
+        如需使用 <strong>Desktop Computer Use（桌面自动操控）</strong>，请填写 Google AI Studio API Key。
+      </p>
+
+      <label class="field">
+        <span>Gemini API Key</span>
+        <div class="inline-input">
+          <input id="apiKey" type="password" placeholder="AIza..." autocomplete="off" />
+          <button id="btn-toggle-key" type="button" class="btn-small">显示</button>
+        </div>
+        <div id="api-key-locked-hint" class="hint text-warn hidden">⚠ 钥匙串未授权，已保存的 API Key 暂不可用（原密文已安全保留，不会因保存其他设置而丢失；重启并在钥匙串弹窗点「始终允许」，或在此重新填写）</div>
+      </label>
+
+      <div class="grid-2">
+        <label class="field">
+          <span>Computer Use 模型</span>
+          <input id="model" type="text" list="model-list" spellcheck="false" autocomplete="off" placeholder="gemini-4-hydrogen" />
+          <datalist id="model-list"></datalist>
+        </label>
+
+        <label class="field">
+          <span>单次任务最大轮数</span>
+          <input id="maxTurns" type="number" min="1" max="50" value="20" />
+        </label>
+      </div>
+
+      <label class="check-row">
+        <input id="hideDuringAction" type="checkbox" checked />
+        <span>操控时自动隐藏本应用并把焦点交还给目标应用（推荐；关闭后本窗口可能挡住目标、抢走键盘输入）</span>
+      </label>
+      <label class="check-row">
+        <input id="promptInjectionDetection" type="checkbox" checked />
+        <span>开启屏幕 Prompt Injection 安全检测（官方推荐）</span>
+      </label>
+      <label class="check-row">
+        <input id="stepConfirm" type="checkbox" />
+        <span>每一步操作前都先弹窗由我确认（严格监督模式）</span>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>网络代理（同时作用于内置网页版与 Computer Use）</h2>
+      <div class="grid-2">
+        <label class="field">
+          <span>代理模式</span>
+          <select id="proxyMode">
+            <option value="system">跟随 macOS 系统代理（推荐）</option>
+            <option value="custom">自定义代理地址</option>
+            <option value="direct">直连（不使用代理）</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>自定义代理 URL</span>
+          <input id="proxyUrl" type="text" placeholder="http://127.0.0.1:7890 或 socks5://127.0.0.1:7890" />
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>全局快捷键</h2>
+      <div class="grid-2">
+        <div class="field">
+          <span>呼出 / 隐藏主界面</span>
+          <button id="toggleShortcut" type="button" class="shortcut-recorder" data-shortcut-key="toggleShortcut" data-default="Alt+Space"></button>
+        </div>
+        <div class="field">
+          <span>区域截图并提问</span>
+          <button id="screenshotShortcut" type="button" class="shortcut-recorder" data-shortcut-key="screenshotShortcut" data-default="Alt+Shift+S"></button>
+        </div>
+        <div class="field">
+          <span>发送剪贴板到 Gemini</span>
+          <button id="clipboardShortcut" type="button" class="shortcut-recorder" data-shortcut-key="clipboardShortcut" data-default="Alt+Shift+V"></button>
+        </div>
+        <div class="field">
+          <span>紧急停止 Computer Use</span>
+          <button id="stopComputerUseShortcut" type="button" class="shortcut-recorder" data-shortcut-key="stopComputerUseShortcut" data-default="CommandOrControl+Shift+Escape"></button>
+        </div>
+      </div>
+      <p class="hint">点击快捷键框后直接按下组合键即可录制（按 <code>Esc</code> 取消、右键恢复默认），修改后点击右下角「保存并生效」。</p>
+      <p id="shortcut-status" class="hint"></p>
+    </section>
+
+    <section class="card">
+      <h2>macOS 隐私权限</h2>
+      <div class="perm-line">
+        <span>辅助功能（Computer Use 鼠标键盘控制）</span>
+        <strong id="st-ax">检测中…</strong>
+        <button type="button" class="btn-small" data-pane="accessibility">打开设置</button>
+      </div>
+      <div class="perm-line">
+        <span>屏幕录制（区域截图 & Computer Use 画面感知）</span>
+        <strong id="st-screen">检测中…</strong>
+        <button type="button" class="btn-small" data-pane="screen">打开设置</button>
+      </div>
+      <div class="perm-line">
+        <span class="hint">若已在系统设置勾选仍显示未授权/已拒绝，可重置旧授权缓存后重选：</span>
+        <button id="btn-repair-perm" type="button" class="btn-small">重置授权缓存…</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="save-status" class="save-status"></span>
+    <div class="footer-btns">
+      <button id="btn-cancel" type="button" class="btn-ghost">关闭</button>
+      <button id="btn-save" type="button" class="btn-primary">保存并生效</button>
+    </div>
+  </footer>
+
+  <script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>Gemini</title>
+  <link rel="stylesheet" href="shell.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-left no-drag">
+      <button id="btn-sidebar-toggle" class="ag-icon-btn is-open" type="button" title="收起侧边栏" aria-label="展开/收起侧边栏" aria-pressed="true">
+        <svg class="ag-ico ag-ico-sidebar" viewBox="0 0 20 20" aria-hidden="true">
+          <rect x="2.75" y="3.5" width="14.5" height="13" rx="2.4" />
+          <path class="sb-fill" d="M5.15 3.5h2.35v13H5.15A2.4 2.4 0 0 1 2.75 14.1V5.9a2.4 2.4 0 0 1 2.4-2.4Z" />
+          <line x1="7.5" y1="3.5" x2="7.5" y2="16.5" />
+        </svg>
+      </button>
+      <button id="btn-nav-back" class="ag-icon-btn" type="button" title="后退 (⌘[)" aria-label="后退" disabled>
+        <svg class="ag-ico" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M15.5 10H4.75" />
+          <path d="M9.25 5.25 4.5 10l4.75 4.75" />
+        </svg>
+      </button>
+      <button id="btn-nav-forward" class="ag-icon-btn" type="button" title="前进 (⌘])" aria-label="前进" disabled>
+        <svg class="ag-ico" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M4.5 10h10.75" />
+          <path d="M10.75 5.25 15.5 10l-4.75 4.75" />
+        </svg>
+      </button>
+      <button id="btn-nav-home" class="ag-icon-btn" type="button" title="回到 Gemini 首页 (⌘⇧H)" aria-label="回到 Gemini 首页">
+        <svg class="ag-ico" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3.25 9.4 10 3.75l6.75 5.65" />
+          <path d="M5.25 8.15v7.6a.75.75 0 0 0 .75.75h2.5v-4.25h3v4.25H14a.75.75 0 0 0 .75-.75v-7.6" />
+        </svg>
+      </button>
+      <button id="btn-web-search" class="ag-icon-btn" type="button" title="搜索对话内容" aria-label="搜索对话内容">
+        <svg class="ag-ico" viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="9.1" cy="9.1" r="5.1" />
+          <path d="m13 13 3.75 3.75" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="find-bar" class="find-bar no-drag hidden" role="search" aria-label="在对话中查找">
+      <svg class="find-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+      <input id="find-input" class="find-input" type="text" placeholder="在对话中查找…" spellcheck="false" autocomplete="off" />
+      <span id="find-count" class="find-count"></span>
+      <button id="btn-find-prev" class="find-btn" type="button" title="上一个 (⇧↩)" aria-label="上一个">↑</button>
+      <button id="btn-find-next" class="find-btn" type="button" title="下一个 (↩)" aria-label="下一个">↓</button>
+      <button id="btn-find-close" class="find-btn" type="button" title="关闭 (Esc)" aria-label="关闭查找">×</button>
+    </div>
+
+    <div class="toolbar-right no-drag">
+      <button id="btn-cu" class="flat-btn pill cu-toggle" title="展开/收起 Desktop Computer Use 面板 (⌘⇧U)">
+        <span id="cu-dot" class="status-dot"></span>
+        <span class="label">Computer Use</span>
+      </button>
+      <button id="btn-settings" class="flat-btn round" title="偏好设置 (⌘,)" aria-label="偏好设置">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5h8.5M17 7.5h2.5M4.5 12h2.5M11 12h8.5M4.5 16.5h10.5M19 16.5h.5"/><circle cx="15" cy="7.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="16.5" r="2"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <aside id="cu-drawer" class="cu-drawer hidden">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div class="drawer-heading">
+          <div class="drawer-title">Desktop Computer Use</div>
+          <div class="drawer-sub">
+            <span id="cu-model-badge" class="badge">gemini-4-hydrogen</span>
+            <span id="cu-status-badge" class="badge">待命</span>
+          </div>
+        </div>
+        <button id="btn-close-drawer" class="flat-btn round small" title="收起面板" aria-label="收起面板">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+        </button>
+      </div>
+
+      <div id="perm-card" class="perm-card">
+        <div id="perm-compact" class="perm-compact hidden">
+          <span class="perm-ready-dot" aria-hidden="true"></span>
+          <span class="perm-ready-text">桌面权限与 API 已就绪</span>
+          <button id="btn-toggle-perm" class="link-btn" type="button">详情</button>
+        </div>
+        <div id="perm-details" class="perm-details">
+          <div class="perm-row">
+            <span class="perm-label">辅助功能（键鼠操控）</span>
+            <span id="perm-ax" class="perm-pill">检测中…</span>
+            <button class="link-btn" data-pane="accessibility" type="button">去授权</button>
+          </div>
+          <div class="perm-row">
+            <span class="perm-label">屏幕录制（画面感知）</span>
+            <span id="perm-screen" class="perm-pill">检测中…</span>
+            <button class="link-btn" data-pane="screen" type="button">去授权</button>
+          </div>
+          <div class="perm-footer">
+            <span id="api-key-hint" class="muted">API Key 未配置</span>
+            <div class="perm-footer-actions">
+              <button id="btn-repair-perm" class="link-btn" type="button" title="清除旧版本残留的 macOS 授权缓存并打开系统设置">重置授权</button>
+              <button id="btn-refresh-perm" class="link-btn" type="button">刷新检测</button>
+              <button id="btn-open-key-settings" class="link-btn" type="button">配置 Key</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="confirm-card" class="confirm-card hidden" role="alertdialog" aria-modal="false" aria-labelledby="confirm-title-text">
+        <div id="confirm-title-text" class="confirm-title">需要你的安全确认</div>
+        <div id="confirm-reason" class="confirm-reason"></div>
+        <div id="confirm-intent" class="confirm-intent hidden"></div>
+        <div id="confirm-preview-wrap" class="confirm-preview hidden">
+          <canvas id="confirm-preview-canvas" width="340" height="120"></canvas>
+          <div id="confirm-preview-caption" class="confirm-preview-caption"></div>
+        </div>
+        <details id="confirm-raw-details" class="confirm-raw-details">
+          <summary>查看原始参数</summary>
+          <div id="confirm-detail" class="confirm-detail"></div>
+        </details>
+        <div class="confirm-actions">
+          <button id="btn-confirm-deny" class="btn-danger" type="button">拒绝并停止</button>
+          <button id="btn-confirm-allow" class="btn-secondary" type="button">允许执行</button>
+        </div>
+      </div>
+
+      <div class="drawer-body">
+        <div id="cu-log" class="cu-log">
+          <div class="log-empty">
+            输入你想让 Gemini 自动操作的电脑任务。<br />
+            支持点击、输入、快捷键、滚动与多步视觉决策。<br />
+            <span class="muted">随时按 <span class="stop-hint">⌘⇧Esc</span>（或在菜单栏图标中选择停止）立即紧急停止。</span>
+          </div>
+        </div>
+
+        <div id="cu-dock" class="cu-dock">
+          <div class="cu-presets">
+            <button class="preset-chip" type="button" data-prompt="打开系统“计算器”应用，计算 2026 乘以 365 的结果并告诉我。">打开计算器</button>
+            <button class="preset-chip" type="button" data-prompt="查看当前桌面打开的窗口内容，用中文简洁总结要点。">总结当前屏幕</button>
+            <button class="preset-chip" type="button" data-prompt="使用 Spotlight 打开“备忘录”应用，新建一条备忘录，标题为“Gemini 测试”。">新建备忘录</button>
+          </div>
+          <textarea id="cu-prompt" rows="3" placeholder="想让 Gemini 在电脑上做什么？例如：打开 Safari 访问 news.ycombinator.com 并总结前 3 条头条（⌘↩ 开始）"></textarea>
+          <div class="cu-options">
+            <label id="cu-continue-wrap" class="cu-option hidden" title="把这条指令接在上一轮对话后面，Gemini 会记得之前做过什么（例如回答它提出的问题）">
+              <input id="cu-continue" type="checkbox" />
+              <span>接着上一轮对话继续</span>
+            </label>
+            <span class="spacer"></span>
+            <button id="btn-cu-resume" class="btn-ghost hidden" type="button" title="上次任务达到轮数上限，接着执行剩余步骤">继续执行</button>
+            <button id="btn-clear-log" class="btn-ghost" type="button" title="清空执行日志">清空</button>
+            <button id="btn-cu-stop" class="btn-danger hidden" type="button">停止</button>
+            <button id="btn-cu-start" class="btn-primary" type="button">开始操控</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://lh3.googleusercontent.com https://lh4.googleusercontent.com https://lh5.googleusercontent.com https://lh6.googleusercontent.com data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>账号与快捷控制</title>
+  <link rel="stylesheet" href="account-popover.css" />
+</head>
+<body>
+  <div class="popover-shell">
+    <!-- 模式 1：账号卡片 -->
+    <div id="view-account" class="popover-view">
+      <header class="profile-head">
+        <div class="avatar-wrap">
+          <img id="avatar-img" class="avatar-img hidden" alt="" />
+          <div id="avatar-fallback" class="avatar-fallback">G</div>
+        </div>
+        <div class="profile-meta">
+          <div class="profile-name-row">
+            <span id="profile-name" class="profile-name">Google 账号</span>
+            <span id="profile-plan" class="plan-pill hidden">Pro</span>
+          </div>
+          <div id="profile-email" class="profile-email">已登录 Gemini 桌面版</div>
+        </div>
+      </header>
+
+      <div class="theme-strip" data-theme-strip role="radiogroup" aria-label="外观模式">
+        <button type="button" data-theme="system">跟随系统</button>
+        <button type="button" data-theme="light">浅色</button>
+        <button type="button" data-theme="dark">深色</button>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="menu-group">
+        <button type="button" class="menu-item" data-action="open-settings">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4.5 7.5h8.5M17 7.5h2.5M4.5 12h2.5M11 12h8.5M4.5 16.5h10.5M19 16.5h.5"/><circle cx="15" cy="7.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="16.5" r="2"/></svg>
+          <span>偏好设置…</span>
+          <kbd>⌘,</kbd>
+        </button>
+        <button type="button" class="menu-item" data-action="open-cu">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>
+          <span>Desktop Computer Use</span>
+          <kbd>⌘⇧U</kbd>
+        </button>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="menu-group">
+        <button type="button" class="menu-item" data-action="manage-google">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></svg>
+          <span>管理您的 Google 账号</span>
+          <span class="ext">↗</span>
+        </button>
+        <button type="button" class="menu-item" data-action="switch-account">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          <span>切换 / 添加其他账号</span>
+        </button>
+        <button type="button" class="menu-item danger" data-action="clear-session">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M14 5h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4"/><path d="M9.5 16.5 14 12 9.5 7.5M14 12H4"/></svg>
+          <span>退出账号并清除登录数据</span>
+        </button>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="menu-group">
+        <button type="button" class="menu-item subtle" data-action="open-web-widget">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5a12 12 0 0 1 0 17M12 3.5a12 12 0 0 0 0 17"/></svg>
+          <span>打开原版网页账号弹窗</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 模式 2：侧边栏「更多」原生扁平菜单 -->
+    <div id="view-more" class="popover-view hidden">
+      <div class="section-head">更多功能与导航</div>
+      <div class="menu-group">
+        <button type="button" class="menu-item" data-action="nav-gems">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5 18.5 9.5 12 20.5 5.5 9.5Z"/><path d="M5.5 9.5h13"/></svg>
+          <span>Gems 管理器</span>
+        </button>
+        <button type="button" class="menu-item" data-action="nav-library">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+          <span>我的库（文件与生成内容）</span>
+        </button>
+        <button type="button" class="menu-item" data-action="nav-scheduled">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25"/><path d="M12 7.5v4.75l3 1.75"/></svg>
+          <span>已安排的任务</span>
+        </button>
+        <button type="button" class="menu-item" data-action="nav-saved-info">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5 19 7.5v9L12 20.5 5 16.5v-9Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+          <span>自定义与已保存信息</span>
+        </button>
+        <button type="button" class="menu-item" data-action="nav-extensions">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9.5 4.5a2.25 2.25 0 0 1 4.5 0V6h3.5a1.5 1.5 0 0 1 1.5 1.5V11h-1.5a2.25 2.25 0 0 0 0 4.5H19V18a1.5 1.5 0 0 1-1.5 1.5H14v-1.5a2.25 2.25 0 0 0-4.5 0v1.5H6.5A1.5 1.5 0 0 1 5 18V7.5A1.5 1.5 0 0 1 6.5 6H9.5Z"/></svg>
+          <span>应用与扩展</span>
+        </button>
+        <button type="button" class="menu-item" data-action="nav-sharing">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.5 1.5"/><path d="M14 10.5a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 1 0 5.66 5.66l1.5-1.5"/></svg>
+          <span>公开链接管理</span>
+        </button>
+        <button type="button" class="menu-item" data-action="open-activity">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 8.5"/><path d="M4.5 4.5v4h4"/><path d="M12 8v4.25l2.75 1.75"/></svg>
+          <span>Gemini 活动记录</span>
+          <span class="ext">↗</span>
+        </button>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="menu-group">
+        <button type="button" class="menu-item" data-action="open-settings">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4.5 7.5h8.5M17 7.5h2.5M4.5 12h2.5M11 12h8.5M4.5 16.5h10.5M19 16.5h.5"/><circle cx="15" cy="7.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="16.5" r="2"/></svg>
+          <span>偏好设置…</span>
+          <kbd>⌘,</kbd>
+        </button>
+        <button type="button" class="menu-item subtle" data-action="open-web-more">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5a12 12 0 0 1 0 17M12 3.5a12 12 0 0 0 0 17"/></svg>
+          <span>打开原版网页菜单</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 模式 3：侧边栏「设置与帮助」原生扁平菜单 -->
+    <div id="view-settings" class="popover-view hidden">
+      <div class="section-head">设置与帮助</div>
+      <div class="theme-strip" data-theme-strip role="radiogroup" aria-label="外观模式">
+        <button type="button" data-theme="system">跟随系统</button>
+        <button type="button" data-theme="light">浅色</button>
+        <button type="button" data-theme="dark">深色</button>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="menu-group">
+        <button type="button" class="menu-item" data-action="open-settings">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4.5 7.5h8.5M17 7.5h2.5M4.5 12h2.5M11 12h8.5M4.5 16.5h10.5M19 16.5h.5"/><circle cx="15" cy="7.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="16.5" r="2"/></svg>
+          <span>偏好设置…</span>
+          <kbd>⌘,</kbd>
+        </button>
+        <button type="button" class="menu-item" data-action="nav-saved-info">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5 19 7.5v9L12 20.5 5 16.5v-9Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+          <span>给 Gemini 的指令与已保存信息</span>
+        </button>
+        <button type="button" class="menu-item" data-action="nav-extensions">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9.5 4.5a2.25 2.25 0 0 1 4.5 0V6h3.5a1.5 1.5 0 0 1 1.5 1.5V11h-1.5a2.25 2.25 0 0 0 0 4.5H19V18a1.5 1.5 0 0 1-1.5 1.5H14v-1.5a2.25 2.25 0 0 0-4.5 0v1.5H6.5A1.5 1.5 0 0 1 5 18V7.5A1.5 1.5 0 0 1 6.5 6H9.5Z"/></svg>
+          <span>应用与扩展</span>
+        </button>
+        <button type="button" class="menu-item" data-action="nav-sharing">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.5 1.5"/><path d="M14 10.5a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 1 0 5.66 5.66l1.5-1.5"/></svg>
+          <span>公开链接管理</span>
+        </button>
+        <button type="button" class="menu-item" data-action="open-activity">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 8.5"/><path d="M4.5 4.5v4h4"/><path d="M12 8v4.25l2.75 1.75"/></svg>
+          <span>Gemini 活动记录</span>
+          <span class="ext">↗</span>
+        </button>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="menu-group">
+        <button type="button" class="menu-item" data-action="open-help">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.25a2.5 2.5 0 1 1 3.7 2.2c-.8.45-1.2.9-1.2 1.8"/><circle cx="12" cy="16.8" r="0.6" fill="currentColor"/></svg>
+          <span>帮助中心</span>
+          <span class="ext">↗</span>
+        </button>
+        <button type="button" class="menu-item" data-action="open-feedback">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4.5 6.5A2 2 0 0 1 6.5 4.5h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3v-3h-.5a1 1 0 0 1-1-1v-9Z"/></svg>
+          <span>发送反馈</span>
+          <span class="ext">↗</span>
+        </button>
+        <button type="button" class="menu-item subtle" data-action="open-web-more">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5a12 12 0 0 1 0 17M12 3.5a12 12 0 0 0 0 17"/></svg>
+          <span>打开原版网页设置</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 模式 4：侧边栏「自定义」原生扁平菜单 -->
+    <div id="view-customize" class="popover-view hidden">
+      <div class="section-head">自定义 Gemini</div>
+      <div class="menu-group">
+        <button type="button" class="menu-item" data-action="nav-gems">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5 18.5 9.5 12 20.5 5.5 9.5Z"/><path d="M5.5 9.5h13"/></svg>
+          <span>Gems 管理器</span>
+        </button>
+        <button type="button" class="menu-item" data-action="nav-saved-info">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5 19 7.5v9L12 20.5 5 16.5v-9Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+          <span>给 Gemini 的指令与已保存信息</span>
+        </button>
+        <button type="button" class="menu-item" data-action="nav-extensions">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9.5 4.5a2.25 2.25 0 0 1 4.5 0V6h3.5a1.5 1.5 0 0 1 1.5 1.5V11h-1.5a2.25 2.25 0 0 0 0 4.5H19V18a1.5 1.5 0 0 1-1.5 1.5H14v-1.5a2.25 2.25 0 0 0-4.5 0v1.5H6.5A1.5 1.5 0 0 1 5 18V7.5A1.5 1.5 0 0 1 6.5 6H9.5Z"/></svg>
+          <span>应用与扩展</span>
+        </button>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="menu-group">
+        <button type="button" class="menu-item" data-action="open-settings">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4.5 7.5h8.5M17 7.5h2.5M4.5 12h2.5M11 12h8.5M4.5 16.5h10.5M19 16.5h.5"/><circle cx="15" cy="7.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="16.5" r="2"/></svg>
+          <span>偏好设置…</span>
+          <kbd>⌘,</kbd>
+        </button>
+        <button type="button" class="menu-item subtle" data-action="open-web-more">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5a12 12 0 0 1 0 17M12 3.5a12 12 0 0 0 0 17"/></svg>
+          <span>打开原版网页菜单</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <script src="account-popover.js"></script>
+</body>
+</html>

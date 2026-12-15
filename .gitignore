@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+out/
+release/
+*.zip
+*.dmg
+*.pkg
+*.blockmap
+
+# Code signing certificates & secrets (NEVER commit!)
+*.p12
+*.pfx
+*.pass
+*.pem
+*.key
+*.cer
+*.crt
+*.mobileprovision
+certs/
+.env
+.env.*
+
+# Logs & caches
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+.cache/
+*.log
+
+# OS & Editor files
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

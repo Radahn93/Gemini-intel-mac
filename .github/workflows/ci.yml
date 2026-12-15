@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Syntax Check & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Syntax check all JS files
+        run: npm run lint:syntax
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Verify no innerHTML in gemini-preload.js
+        run: |
+          if grep -nE '\.innerHTML\b|\.outerHTML\b|insertAdjacentHTML\b' src/main/gemini-preload.js; then
+            echo "ERROR: Trusted Types CSP violation detected in gemini-preload.js"
+            exit 1
+          fi
+
+  build-mac-x64:
+    name: Build & Verify Intel macOS x64 Artifact
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: macos-15-intel
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build macOS x64 zip (dev preview unless signing certificate secrets are configured)
+        env:
+          CSC_NAME: ${{ secrets.MACOS_CSC_NAME }}
+          GEMINI_REQUIRE_STABLE_SIGNING: ${{ secrets.MACOS_CSC_NAME != '' && '1' || '0' }}
+        run: |
+          npm run build:mac-x64
+          npm run verify:release
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ secrets.MACOS_CSC_NAME != '' && 'Gemini-mac-x64-release' || 'Gemini-mac-x64-dev' }}
+          path: dist/Gemini-*-mac.zip
+          if-no-files-found: error
